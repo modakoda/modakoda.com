@@ -21,11 +21,12 @@ export function Eyebrow({
   className?: string;
 }) {
   return (
-    <div className={`eyebrow flex items-center gap-3 ${className}`}>
+    // A span, not a div, so it can sit inside a heading.
+    <span className={`eyebrow flex items-center gap-3 ${className}`}>
       {/* Terminal cursor block. */}
       <span aria-hidden="true" className="h-3 w-1.5 bg-signal" />
       {children}
-    </div>
+    </span>
   );
 }
 

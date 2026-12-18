@@ -231,10 +231,11 @@ function Hero() {
       <div className={WRAP}>
         <div className="relative overflow-hidden rounded-3xl bg-foreground text-background px-6 pt-14 pb-8 sm:px-12 sm:pt-20 sm:pb-12 lg:px-20 lg:pt-28 animate-rise">
           <div className="relative sm:text-center">
-            <Eyebrow className="!text-background/60 sm:justify-center">
-              Software studio · Vilnius
-            </Eyebrow>
-            <h1 className="mt-6 max-w-4xl sm:mx-auto text-display text-[clamp(2.5rem,7vw,6rem)] font-medium text-balance">
+            {/* The eyebrow is part of the h1 so the heading names what we do and where. */}
+            <h1 className="max-w-4xl sm:mx-auto text-display text-[clamp(2.5rem,7vw,6rem)] font-medium text-balance">
+              <Eyebrow className="!text-background/60 sm:justify-center mb-6 leading-normal">
+                Software development company · Vilnius
+              </Eyebrow>
               Software built{" "}
               <span className="italic font-light text-signal">
                 to outlast trends.
