@@ -1,7 +1,7 @@
 // Post-build check: 404.html (the SPA shell) must not carry the home page's meta tags.
 // Guards the `match.status` shell detection in src/routes/index.tsx against framework upgrades.
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 
 const head = (file) =>
   readFileSync(`dist/client/${file}`, "utf8").split("</head>")[0];
@@ -67,6 +67,21 @@ for (const [, loc] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     /name="robots" content="index, follow"/,
     `${loc}: not indexable`,
   );
+}
+
+// Internal links must reach a built file directly: a missing page is a 404,
+// and a page link without its trailing slash costs a GitHub Pages redirect.
+for (const file of readdirSync("dist/client", { recursive: true })) {
+  if (!file.endsWith(".html")) continue;
+  const html = readFileSync(`dist/client/${file}`, "utf8");
+  for (const [, href] of html.matchAll(/href="(\/[^"#?]*)/g)) {
+    if (href.startsWith("//")) continue;
+    const target = href.endsWith("/") ? `${href}index.html` : href;
+    const isFile = statSync(`dist/client${target}`, {
+      throwIfNoEntry: false,
+    })?.isFile();
+    assert.ok(isFile, `${file} links to ${href}, which is not a built file`);
+  }
 }
 
 console.log("dist meta tags OK");
