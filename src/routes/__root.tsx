@@ -38,6 +38,26 @@ function NotFoundComponent() {
             Go home
           </Link>
         </div>
+        {/* Old or mistyped links still lead somewhere useful. */}
+        <nav aria-label="Popular pages" className="mt-8">
+          <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
+            {[
+              ["Services", "/services/"],
+              ["AI integration", "/services/ai-integration/"],
+              ["Insurance software", "/services/insurance-software/"],
+              ["Contact", "/#contact"],
+            ].map(([label, href]) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  className="inline-flex min-h-8 items-center text-muted-foreground underline underline-offset-4 hover:text-foreground"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </div>
   );
