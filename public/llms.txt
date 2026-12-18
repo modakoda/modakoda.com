@@ -14,6 +14,7 @@
 
 ## Service pages
 
+- All services: https://modakoda.com/services/
 - Custom software development: https://modakoda.com/services/software-development/
 - AI and LLM integration: https://modakoda.com/services/ai-integration/
 - Business process automation: https://modakoda.com/services/process-automation/

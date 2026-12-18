@@ -54,7 +54,13 @@ export const Route = createFileRoute("/services/$slug")({
                     name: "Home",
                     item: `${SITE_URL}/`,
                   },
-                  { "@type": "ListItem", position: 2, name: s.name, item: url },
+                  {
+                    "@type": "ListItem",
+                    position: 2,
+                    name: "Services",
+                    item: `${SITE_URL}/services/`,
+                  },
+                  { "@type": "ListItem", position: 3, name: s.name, item: url },
                 ],
               },
             ],
@@ -77,7 +83,7 @@ function ServicePage() {
         <article className={WRAP}>
           <nav aria-label="Breadcrumb">
             <a
-              href="/#practice"
+              href="/services/"
               className="font-mono text-[13px] text-muted-foreground hover:text-foreground"
             >
               ← All services
