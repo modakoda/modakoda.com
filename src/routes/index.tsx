@@ -171,6 +171,7 @@ function Index() {
         <Work />
         <Company />
         <Marquee />
+        <Faq />
         <Contact />
       </main>
       <Footer />
@@ -557,6 +558,73 @@ function Company() {
             ))}
           </ul>
         </div>
+      </div>
+    </section>
+  );
+}
+
+// Each answer restates what this page already says; no new claims.
+const FAQ = [
+  {
+    q: "What does Modakoda do?",
+    a: "We are a software development company in Vilnius, Lithuania. We build custom software, integrate AI and language models into products, automate business processes and support existing platforms.",
+    link: ["Our services", "/services/"],
+  },
+  {
+    q: "Which industries do you work with?",
+    a: "Mostly insurance, fintech and media, including compliance tooling. We have built insurance platforms since 2017.",
+    link: ["Insurance software", "/services/insurance-software/"],
+  },
+  {
+    q: "Do you work with clients outside Lithuania?",
+    a: "Yes. Since 2016 we have delivered software for companies in six countries, and we work with clients internationally.",
+  },
+  {
+    q: "Can you add AI to an existing product?",
+    a: "Yes. We embed language models as product features, with retrieval over your own data, function calling, observability and cost controls, and we start by checking where AI actually pays off.",
+    link: ["AI and LLM integration", "/services/ai-integration/"],
+  },
+  {
+    q: "Can you take over software another team built?",
+    a: "Yes. We inherit legacy codebases, stabilise critical platforms and provide ongoing engineering with clear SLAs and response times.",
+    link: ["Software development", "/services/software-development/"],
+  },
+  {
+    q: "How do we start a project?",
+    a: "Tell us about your product, your team and the problem you are trying to solve. We accept a select number of new engagements each quarter and typically respond within one business day.",
+    link: ["Get in touch", "#contact"],
+  },
+];
+
+function Faq() {
+  return (
+    <section id="faq" className={SECTION}>
+      <div className={WRAP}>
+        <SectionHead eyebrow="Questions" title="Common questions." />
+        <dl className="max-w-4xl divide-y divide-border border-y border-border">
+          {FAQ.map((f) => (
+            <div
+              key={f.q}
+              className="grid grid-cols-1 gap-2 py-7 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-12"
+            >
+              <dt className="font-display text-xl md:text-2xl">{f.q}</dt>
+              <dd className="leading-relaxed text-muted-foreground">
+                {f.a}
+                {f.link && (
+                  <>
+                    {" "}
+                    <a
+                      href={f.link[1]}
+                      className="text-foreground underline decoration-signal underline-offset-4"
+                    >
+                      {f.link[0]}
+                    </a>
+                  </>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
