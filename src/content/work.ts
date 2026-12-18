@@ -1,10 +1,10 @@
 // Every project shown on the site; a published case study (matched by client) makes it a link.
-import work1 from "@/assets/work-1.jpg";
-import work2 from "@/assets/work-2.jpg";
-import work3 from "@/assets/work-3.jpg";
-import work4 from "@/assets/work-4.jpg";
-import work5 from "@/assets/work-5.jpg";
-import work6 from "@/assets/work-6.jpg";
+import work1 from "@/assets/work-1.webp";
+import work2 from "@/assets/work-2.webp";
+import work3 from "@/assets/work-3.webp";
+import work4 from "@/assets/work-4.webp";
+import work5 from "@/assets/work-5.webp";
+import work6 from "@/assets/work-6.webp";
 import work7 from "@/assets/work-7.webp";
 
 export const WORK: {
