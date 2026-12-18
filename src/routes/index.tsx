@@ -110,16 +110,19 @@ const SERVICES = [
   {
     no: "01",
     title: "Software Development",
+    href: "/services/software-development/",
     body: "Full-lifecycle product engineering from architecture to deployment. We ship systems that scale — built for the engineers who will maintain them in five years.",
   },
   {
     no: "02",
     title: "Process Automation",
+    href: "/services/process-automation/",
     body: "We map the workflows that cost you time and money, then replace them with reliable systems. Typical clients recover 15–30 hours of manual work per week within the first quarter.",
   },
   {
     no: "03",
     title: "Product Support",
+    href: "/services/software-development/",
     body: "Inherit a legacy codebase, stabilise a critical platform, or extend a system you cannot afford to rebuild. We provide ongoing engineering partnership with clear SLAs and response times.",
   },
 ];
@@ -242,8 +245,15 @@ function Hero() {
               </span>
             </h1>
             <p className="mt-6 max-w-xl sm:mx-auto text-background/70 leading-relaxed text-base sm:text-lg">
-              Mission-critical engineering for insurance, fintech, and media.
-              Based in Vilnius, serving clients internationally.
+              Mission-critical engineering for{" "}
+              <a
+                href="/services/insurance-software/"
+                className="underline decoration-signal underline-offset-4 hover:text-background"
+              >
+                insurance
+              </a>
+              , fintech, and media. Based in Vilnius, serving clients
+              internationally.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row sm:justify-center gap-3">
               <a
@@ -379,7 +389,14 @@ function AI() {
           dark
           eyebrow="Intelligence"
           title="AI that earns its place in your product."
-        />
+        >
+          <a
+            href="/services/ai-integration/"
+            className="underline decoration-signal underline-offset-4 hover:text-background"
+          >
+            More on AI and LLM integration →
+          </a>
+        </SectionHead>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {[
@@ -443,6 +460,13 @@ function Services() {
                 {s.title}
               </h3>
               <p className="text-muted-foreground leading-relaxed">{s.body}</p>
+              <a
+                href={s.href}
+                className="mt-6 inline-flex min-h-11 items-center font-mono text-[13px] underline decoration-signal underline-offset-4"
+              >
+                More on {s.title.toLowerCase()}
+                <span aria-hidden="true">&nbsp;→</span>
+              </a>
             </article>
           ))}
         </div>

@@ -35,4 +35,20 @@ for (const file of readdirSync("dist/client", { recursive: true })) {
   }
 }
 
+// Every sitemap URL must be a built, indexable page whose canonical is that exact URL.
+const sitemap = readFileSync("dist/client/sitemap.xml", "utf8");
+for (const [, loc] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  const path = new URL(loc).pathname;
+  const page = head(`${path.slice(1)}index.html`);
+  assert.ok(
+    page.includes(`rel="canonical" href="${loc}"`),
+    `${loc}: canonical mismatch`,
+  );
+  assert.match(
+    page,
+    /name="robots" content="index, follow"/,
+    `${loc}: not indexable`,
+  );
+}
+
 console.log("dist meta tags OK");

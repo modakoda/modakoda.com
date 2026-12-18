@@ -12,6 +12,13 @@
 - AI infrastructure: model serving, prompt versioning, observability and cost controls.
 - AI discovery and roadmap: identifying where AI pays off, ranked by feasibility and return.
 
+## Service pages
+
+- Custom software development: https://modakoda.com/services/software-development/
+- AI and LLM integration: https://modakoda.com/services/ai-integration/
+- Business process automation: https://modakoda.com/services/process-automation/
+- Insurance software development: https://modakoda.com/services/insurance-software/
+
 ## Selected work
 
 - Open PDF Editor (2026): open-source desktop PDF editor, Modakoda's own product. https://open-pdf-editor.modakoda.com

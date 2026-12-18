@@ -3,6 +3,7 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { CASE_STUDIES } from "./src/content/case-studies";
+import { SERVICES } from "./src/content/services";
 
 export default defineConfig({
   resolve: {
@@ -21,6 +22,7 @@ export default defineConfig({
       pages: [
         { path: "/" },
         ...CASE_STUDIES.map((c) => ({ path: `/work/${c.slug}` })),
+        ...SERVICES.map((c) => ({ path: `/services/${c.slug}` })),
       ],
       // GitHub Pages serves 404.html for unknown paths; the SPA shell boots the router, which renders notFoundComponent.
       spa: { maskPath: "/?shell", prerender: { outputPath: "/404" } },
