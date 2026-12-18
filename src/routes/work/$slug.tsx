@@ -52,6 +52,7 @@ export const Route = createFileRoute("/work/$slug")({
                 url,
                 inLanguage: "en",
                 about: s.services,
+                dateModified: __CASE_STUDIES_MODIFIED__ || undefined,
                 // Named here too: Google does not follow @id references to other pages.
                 author: {
                   "@type": "Organization",
