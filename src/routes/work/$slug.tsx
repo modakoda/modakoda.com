@@ -46,9 +46,19 @@ export const Route = createFileRoute("/work/$slug")({
                 url,
                 inLanguage: "en",
                 about: s.services,
-                // Defined on the home page.
-                author: { "@id": `${SITE_URL}/#organization` },
-                publisher: { "@id": `${SITE_URL}/#organization` },
+                // Named here too: Google does not follow @id references to other pages.
+                author: {
+                  "@type": "Organization",
+                  "@id": `${SITE_URL}/#organization`,
+                  name: "Modakoda",
+                  url: `${SITE_URL}/`,
+                },
+                publisher: {
+                  "@type": "Organization",
+                  "@id": `${SITE_URL}/#organization`,
+                  name: "Modakoda",
+                  url: `${SITE_URL}/`,
+                },
               },
               {
                 "@type": "BreadcrumbList",

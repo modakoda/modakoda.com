@@ -42,8 +42,13 @@ export const Route = createFileRoute("/services/$slug")({
                 description: s.description,
                 url,
                 areaServed: "Worldwide",
-                // Defined on the home page.
-                provider: { "@id": `${SITE_URL}/#organization` },
+                // Named here too: Google does not follow @id references to other pages.
+                provider: {
+                  "@type": "Organization",
+                  "@id": `${SITE_URL}/#organization`,
+                  name: "Modakoda",
+                  url: `${SITE_URL}/`,
+                },
               },
               {
                 "@type": "BreadcrumbList",
