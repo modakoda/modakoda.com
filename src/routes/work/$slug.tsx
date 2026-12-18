@@ -72,6 +72,12 @@ export const Route = createFileRoute("/work/$slug")({
                   {
                     "@type": "ListItem",
                     position: 2,
+                    name: "Work",
+                    item: `${SITE_URL}/work/`,
+                  },
+                  {
+                    "@type": "ListItem",
+                    position: 3,
                     name: s.client,
                     item: url,
                   },
@@ -104,7 +110,7 @@ function CaseStudyPage() {
       <main className="pt-28 sm:pt-36">
         <article className={WRAP}>
           <a
-            href="/#work"
+            href="/work/"
             className="font-mono text-[13px] text-muted-foreground hover:text-foreground"
           >
             ← All work

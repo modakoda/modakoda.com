@@ -2,15 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { BTN, Eyebrow, Footer, Nav, WRAP, emailOff } from "@/components/site";
 import { CASE_STUDIES } from "@/content/case-studies";
+import { WORK } from "@/content/work";
 import { SERVICES as SERVICE_PAGES } from "@/content/services";
 import heroImg from "@/assets/hero.jpg";
-import work1 from "@/assets/work-1.jpg";
-import work2 from "@/assets/work-2.jpg";
-import work3 from "@/assets/work-3.jpg";
-import work4 from "@/assets/work-4.jpg";
-import work5 from "@/assets/work-5.jpg";
-import work6 from "@/assets/work-6.jpg";
-import work7 from "@/assets/work-7.webp";
 
 const SITE_URL = "https://modakoda.com";
 const DESCRIPTION =
@@ -141,66 +135,6 @@ const SERVICES = [
     title: "Product Support",
     href: "/services/software-development/",
     body: "Inherit a legacy codebase, stabilise a critical platform, or extend a system you cannot afford to rebuild. We provide ongoing engineering partnership with clear SLAs and response times.",
-  },
-];
-
-const WORK = [
-  {
-    img: work7,
-    client: "Open PDF Editor",
-    region: "Global",
-    title: "Open-source desktop PDF editor",
-    discipline: "Own product",
-    year: "2026",
-    href: "https://open-pdf-editor.modakoda.com",
-  },
-  {
-    img: work6,
-    client: "Advanced Google Results Aggregator",
-    region: "Global",
-    title: "Search results analysis system",
-    discipline: "Data & infrastructure",
-    year: "2025",
-  },
-  {
-    img: work4,
-    client: "Adverse Media Search",
-    region: "Global",
-    title: "Risk intelligence platform",
-    discipline: "Compliance engineering",
-    year: "2024",
-  },
-  {
-    img: work5,
-    client: "Text Synthesizer",
-    region: "Global",
-    title: "Voice synthesis & playback platform",
-    discipline: "AI & audio",
-    year: "2024",
-  },
-  {
-    img: work2,
-    client: "Polins",
-    region: "Europe",
-    title: "Insurance Brokerage system",
-    discipline: "Platform & automation",
-    year: "2022",
-  },
-  {
-    img: work3,
-    client: "Radio Station Index",
-    region: "Global",
-    title: "Search engine & CMS",
-    discipline: "Infrastructure",
-    year: "2021",
-  },
-  {
-    img: work1,
-    client: "Hansa Eule",
-    region: "Germany",
-    title: "Insurance commerce platform",
-    discipline: "Product engineering",
-    year: "2017",
   },
 ];
 
@@ -502,7 +436,13 @@ function Work() {
       <div className={WRAP}>
         <SectionHead eyebrow="Selected work" title="Proven results.">
           A selection of recent engagements across insurance, fintech,
-          infrastructure, compliance, and AI. Delivered on scope and on time.
+          infrastructure, compliance, and AI. Delivered on scope and on time.{" "}
+          <a
+            href="/work/"
+            className="text-foreground underline underline-offset-4"
+          >
+            All projects
+          </a>
         </SectionHead>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12 lg:gap-x-8 lg:gap-y-16">

@@ -1,0 +1,76 @@
+// Every project shown on the site; a published case study (matched by client) makes it a link.
+import work1 from "@/assets/work-1.jpg";
+import work2 from "@/assets/work-2.jpg";
+import work3 from "@/assets/work-3.jpg";
+import work4 from "@/assets/work-4.jpg";
+import work5 from "@/assets/work-5.jpg";
+import work6 from "@/assets/work-6.jpg";
+import work7 from "@/assets/work-7.webp";
+
+export const WORK: {
+  img: string;
+  client: string;
+  region: string;
+  title: string;
+  discipline: string;
+  year: string;
+  href?: string;
+}[] = [
+  {
+    img: work7,
+    client: "Open PDF Editor",
+    region: "Global",
+    title: "Open-source desktop PDF editor",
+    discipline: "Own product",
+    year: "2026",
+    href: "https://open-pdf-editor.modakoda.com",
+  },
+  {
+    img: work6,
+    client: "Advanced Google Results Aggregator",
+    region: "Global",
+    title: "Search results analysis system",
+    discipline: "Data & infrastructure",
+    year: "2025",
+  },
+  {
+    img: work4,
+    client: "Adverse Media Search",
+    region: "Global",
+    title: "Risk intelligence platform",
+    discipline: "Compliance engineering",
+    year: "2024",
+  },
+  {
+    img: work5,
+    client: "Text Synthesizer",
+    region: "Global",
+    title: "Voice synthesis & playback platform",
+    discipline: "AI & audio",
+    year: "2024",
+  },
+  {
+    img: work2,
+    client: "Polins",
+    region: "Europe",
+    title: "Insurance Brokerage system",
+    discipline: "Platform & automation",
+    year: "2022",
+  },
+  {
+    img: work3,
+    client: "Radio Station Index",
+    region: "Global",
+    title: "Search engine & CMS",
+    discipline: "Infrastructure",
+    year: "2021",
+  },
+  {
+    img: work1,
+    client: "Hansa Eule",
+    region: "Germany",
+    title: "Insurance commerce platform",
+    discipline: "Product engineering",
+    year: "2017",
+  },
+];

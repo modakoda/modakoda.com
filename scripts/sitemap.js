@@ -20,6 +20,14 @@ const lastmod = (paths) =>
 const pages = [
   ["/", ["src/routes/index.tsx"]],
   ["/services/", ["src/routes/services/index.tsx", "src/content/services.ts"]],
+  [
+    "/work/",
+    [
+      "src/routes/work/index.tsx",
+      "src/content/work.ts",
+      "src/content/case-studies.ts",
+    ],
+  ],
   ...SERVICES.map((s) => [
     `/services/${s.slug}/`,
     ["src/routes/services/$slug.tsx", "src/content/services.ts"],
