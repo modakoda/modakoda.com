@@ -1,7 +1,7 @@
 // Post-build check: 404.html (the SPA shell) must not carry the home page's meta tags.
 // Guards the `match.status` shell detection in src/routes/index.tsx against framework upgrades.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 
 const head = (file) =>
   readFileSync(`dist/client/${file}`, "utf8").split("</head>")[0];
@@ -21,5 +21,18 @@ const home = head("index.html");
 assert.match(home, /<title>Modakoda/);
 assert.match(home, /<meta name="robots" content="index, follow"\/>/);
 assert.match(home, /<link rel="canonical" href="https:\/\/modakoda\.com\/"\/>/);
+
+// Draft case studies carry TODO placeholders; none may reach an indexable page.
+for (const file of readdirSync("dist/client", { recursive: true })) {
+  if (!file.endsWith(".html")) continue;
+  const html = readFileSync(`dist/client/${file}`, "utf8");
+  if (html.includes("TODO:")) {
+    assert.match(
+      head(file),
+      /content="noindex"/,
+      `${file} is indexable but contains TODO:`,
+    );
+  }
+}
 
 console.log("dist meta tags OK");

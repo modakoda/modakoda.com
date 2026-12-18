@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { BTN, Eyebrow, Footer, Nav, WRAP, emailOff } from "@/components/site";
+import { CASE_STUDIES } from "@/content/case-studies";
 import heroImg from "@/assets/hero.jpg";
 import work1 from "@/assets/work-1.jpg";
 import work2 from "@/assets/work-2.jpg";
@@ -438,12 +439,18 @@ function Work() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12 lg:gap-x-8 lg:gap-y-16">
           {WORK.map((w, i) => {
             // An <a> without href is not a link; cards without a URL are plain blocks.
-            const Card = w.href ? "a" : "div";
+            // A published case study replaces the external link and opens in the same tab.
+            const study = CASE_STUDIES.find(
+              (c) => c.published && c.client === w.client,
+            );
+            const href = study ? `/work/${study.slug}` : w.href;
+            const external = !study && w.href;
+            const Card = href ? "a" : "div";
             return (
               <Card
-                href={w.href}
-                target={w.href ? "_blank" : undefined}
-                rel={w.href ? "noopener noreferrer" : undefined}
+                href={href}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noopener noreferrer" : undefined}
                 key={i}
                 // Collapsed cards stay in the prerendered HTML so crawlers see every project.
                 className={
@@ -463,7 +470,7 @@ function Work() {
                 <div className="flex items-baseline justify-between gap-4 mb-1.5">
                   <h3 className="font-display text-xl">
                     {w.client}
-                    {w.href && (
+                    {href && (
                       <span aria-hidden="true" className="text-signal">
                         {" "}
                         ↗
