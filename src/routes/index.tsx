@@ -52,26 +52,53 @@ const HEAD = {
     {
       "script:ld+json": {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        name: "Modakoda",
-        url: `${SITE_URL}/`,
-        // Google needs a logo of at least 112x112; the wordmark is 436x54.
-        logo: `${SITE_URL}/favicon.png`,
-        email: "info@modakoda.com",
-        description: DESCRIPTION,
-        vatID: "LT100012594513",
-        identifier: "304307868",
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Vilnius",
-          addressCountry: "LT",
-        },
-        areaServed: "Worldwide",
-        knowsAbout: [
-          "Software development",
-          "Process automation",
-          "LLM integration",
-          "AI infrastructure",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": `${SITE_URL}/#organization`,
+            name: "Modakoda",
+            legalName: "MB Modakoda",
+            url: `${SITE_URL}/`,
+            // Google needs a logo of at least 112x112; the wordmark is 436x54.
+            logo: `${SITE_URL}/favicon.png`,
+            image: `${SITE_URL}${heroImg}`,
+            email: "info@modakoda.com",
+            description: DESCRIPTION,
+            foundingDate: "2016",
+            vatID: "LT100012594513",
+            identifier: "304307868",
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Vilnius",
+              addressCountry: "LT",
+            },
+            contactPoint: {
+              "@type": "ContactPoint",
+              contactType: "sales",
+              email: "info@modakoda.com",
+              availableLanguage: ["en", "lt"],
+            },
+            // Add LinkedIn and Clutch profile URLs here once they exist.
+            sameAs: ["https://github.com/modakoda"],
+            areaServed: "Worldwide",
+            knowsAbout: [
+              "Custom software development",
+              "Process automation",
+              "LLM integration",
+              "AI infrastructure",
+              "Insurance software",
+              "Fintech software",
+              "Compliance and adverse media screening",
+            ],
+          },
+          {
+            "@type": "WebSite",
+            "@id": `${SITE_URL}/#website`,
+            url: `${SITE_URL}/`,
+            name: "Modakoda",
+            inLanguage: "en",
+            publisher: { "@id": `${SITE_URL}/#organization` },
+          },
         ],
       },
     },
