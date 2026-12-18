@@ -1,9 +1,13 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import heroImg from "@/assets/hero.jpg";
+import { CASE_STUDIES } from "@/content/case-studies";
 import { SERVICES } from "@/content/services";
 import { BTN, Eyebrow, Footer, Nav, WRAP } from "@/components/site";
 
 const SITE_URL = "https://modakoda.com";
+
+const studyFor = (client: string) =>
+  CASE_STUDIES.find((c) => c.published && c.client === client);
 
 export const Route = createFileRoute("/services/$slug")({
   loader: ({ params }) => {
@@ -150,7 +154,15 @@ function ServicePage() {
                   className="grid grid-cols-1 gap-1 py-5 sm:grid-cols-[280px_1fr] sm:gap-10"
                 >
                   <span className="font-display text-xl">
-                    {w.href ? (
+                    {studyFor(w.client) ? (
+                      // Our own case study beats an external link.
+                      <a
+                        href={`/work/${studyFor(w.client)!.slug}/`}
+                        className="underline decoration-signal underline-offset-4"
+                      >
+                        {w.client}
+                      </a>
+                    ) : w.href ? (
                       <a
                         href={w.href}
                         target="_blank"
