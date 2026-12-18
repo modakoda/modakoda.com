@@ -1,10 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { BTN, Eyebrow, Footer, Nav, WRAP, emailOff } from "@/components/site";
+import {
+  BTN,
+  Eyebrow,
+  Footer,
+  Nav,
+  OG_IMAGE,
+  OG_IMAGE_META,
+  WRAP,
+  emailOff,
+} from "@/components/site";
 import { CASE_STUDIES } from "@/content/case-studies";
 import { WORK } from "@/content/work";
 import { SERVICES as SERVICE_PAGES } from "@/content/services";
-import heroImg from "@/assets/hero.jpg";
 
 const SITE_URL = "https://modakoda.com";
 const DESCRIPTION =
@@ -34,17 +42,13 @@ const HEAD = {
       content: "Modakoda — Software Development Company",
     },
     { property: "og:description", content: DESCRIPTION },
-    { property: "og:image", content: `${SITE_URL}${heroImg}` },
-    { property: "og:image:width", content: "1280" },
-    { property: "og:image:height", content: "720" },
-    { property: "og:image:alt", content: "Modakoda software studio" },
     { name: "twitter:card", content: "summary_large_image" },
     {
       name: "twitter:title",
       content: "Modakoda — Software Development Company",
     },
     { name: "twitter:description", content: DESCRIPTION },
-    { name: "twitter:image", content: `${SITE_URL}${heroImg}` },
+    ...OG_IMAGE_META,
     {
       "script:ld+json": {
         "@context": "https://schema.org",
@@ -57,7 +61,7 @@ const HEAD = {
             url: `${SITE_URL}/`,
             // Google needs a logo of at least 112x112; the wordmark is 436x54.
             logo: `${SITE_URL}/favicon.png`,
-            image: `${SITE_URL}${heroImg}`,
+            image: OG_IMAGE,
             email: "info@modakoda.com",
             description: DESCRIPTION,
             foundingDate: "2016",

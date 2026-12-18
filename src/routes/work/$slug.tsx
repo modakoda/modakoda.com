@@ -1,7 +1,14 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import heroImg from "@/assets/hero.jpg";
 import { CASE_STUDIES } from "@/content/case-studies";
-import { BTN, Eyebrow, Footer, Nav, WRAP } from "@/components/site";
+import {
+  BTN,
+  Eyebrow,
+  Footer,
+  Nav,
+  OG_IMAGE,
+  OG_IMAGE_META,
+  WRAP,
+} from "@/components/site";
 
 const SITE_URL = "https://modakoda.com";
 
@@ -16,7 +23,7 @@ export const Route = createFileRoute("/work/$slug")({
     // GitHub Pages serves /work/x/ and redirects /work/x to it.
     const url = `${SITE_URL}/work/${s.slug}/`;
     const title = `${s.client}: ${s.title} — Modakoda case study`;
-    const image = `${SITE_URL}${heroImg}`;
+    const image = OG_IMAGE;
     return {
       meta: [
         { title },
@@ -28,11 +35,10 @@ export const Route = createFileRoute("/work/$slug")({
         { property: "og:description", content: s.summary },
         { property: "og:type", content: "article" },
         { property: "og:site_name", content: "Modakoda" },
-        { property: "og:image", content: image },
         { name: "twitter:card", content: "summary_large_image" },
+        ...OG_IMAGE_META,
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: s.summary },
-        { name: "twitter:image", content: image },
         {
           "script:ld+json": {
             "@context": "https://schema.org",

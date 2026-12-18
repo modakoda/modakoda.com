@@ -1,8 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import heroImg from "@/assets/hero.jpg";
 import { CASE_STUDIES } from "@/content/case-studies";
 import { WORK } from "@/content/work";
-import { BTN, Eyebrow, Footer, Nav, WRAP } from "@/components/site";
+import {
+  BTN,
+  Eyebrow,
+  Footer,
+  Nav,
+  OG_IMAGE_META,
+  WRAP,
+} from "@/components/site";
 
 const SITE_URL = "https://modakoda.com";
 const URL = `${SITE_URL}/work/`;
@@ -23,7 +29,7 @@ export const Route = createFileRoute("/work/")({
       { property: "og:url", content: URL },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
-      { property: "og:image", content: `${SITE_URL}${heroImg}` },
+      ...OG_IMAGE_META,
       { name: "twitter:card", content: "summary_large_image" },
       {
         "script:ld+json": {

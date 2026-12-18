@@ -1,6 +1,19 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SERVICES } from "@/content/services";
 
+// Social preview for every page; source: scripts/og.html (rendered at 1200x630).
+export const OG_IMAGE = "https://modakoda.com/og.png";
+export const OG_IMAGE_META = [
+  { property: "og:image", content: OG_IMAGE },
+  { property: "og:image:width", content: "1200" },
+  { property: "og:image:height", content: "630" },
+  {
+    property: "og:image:alt",
+    content: "Modakoda: software built to outlast trends",
+  },
+  { name: "twitter:image", content: OG_IMAGE },
+];
+
 // Shared by every page: links point at "/#section" so they also work from sub-pages.
 export const WRAP = "mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10";
 export const BTN =
