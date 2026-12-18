@@ -27,7 +27,8 @@ export const Route = createFileRoute("/")({
 
 const HEAD = {
   meta: [
-    { title: "Modakoda — Software Development & Engineering Company" },
+    // Search phrase first; the brand is not yet what people search for.
+    { title: "Software Development Company in Vilnius | Modakoda" },
     { name: "description", content: DESCRIPTION },
     { name: "robots", content: "index, follow" },
     { name: "theme-color", content: "#f5f3ee" },

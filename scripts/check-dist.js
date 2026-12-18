@@ -18,7 +18,10 @@ assert.ok(
 );
 
 const home = head("index.html");
-assert.match(home, /<title>Modakoda/);
+assert.match(
+  home,
+  /<title>Software Development Company in Vilnius \| Modakoda/,
+);
 assert.match(home, /<meta name="robots" content="index, follow"\/>/);
 assert.match(home, /<link rel="canonical" href="https:\/\/modakoda\.com\/"\/>/);
 
