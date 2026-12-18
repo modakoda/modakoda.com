@@ -124,6 +124,23 @@ function CaseStudyPage() {
             </figure>
           )}
 
+          {s.links && (
+            <div className="flex flex-wrap gap-3 pt-12 pb-12">
+              {s.links.map((l, i) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${BTN} ${i === 0 ? "bg-foreground text-background hover:bg-foreground/85" : "border border-foreground/80 hover:bg-foreground hover:text-background"}`}
+                >
+                  {l.label}
+                  <span aria-hidden="true">&nbsp;↗</span>
+                </a>
+              ))}
+            </div>
+          )}
+
           <section className="border-t border-border py-12">
             <h2 className="eyebrow mb-5">Stack</h2>
             <ul className="flex flex-wrap gap-2">

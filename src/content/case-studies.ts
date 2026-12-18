@@ -17,9 +17,60 @@ export type CaseStudy = {
   results: { value: string; label: string }[];
   stack: string[];
   quote?: { text: string; author: string };
+  links?: { label: string; href: string }[];
 };
 
 export const CASE_STUDIES: CaseStudy[] = [
+  {
+    slug: "open-pdf-editor",
+    published: true,
+    client: "Open PDF Editor",
+    title: "A free, open-source desktop PDF editor",
+    summary:
+      "Our own product: a desktop PDF editor for Windows, macOS and Linux that edits real page content, redacts, fills and signs forms, and recognises scanned text, with every file staying on your computer.",
+    industry: "Productivity software",
+    region: "Global",
+    year: "2026",
+    services: ["Product engineering", "Desktop applications", "Open source"],
+    challenge: [
+      "Most PDF editors are either paid subscriptions or web services that upload your documents to someone else's server. For contracts, invoices and anything with personal data, neither is a good answer.",
+      "We wanted an editor that is free, works offline, and does the hard parts properly: changing the text and images already on a page, and removing sensitive content from the file rather than drawing a box over it.",
+    ],
+    built: [
+      "Real content editing: select any existing text line, image or vector graphic, then move, resize, recolour, delete it or retype text in place.",
+      "Redaction that removes content from the file, including text, image pixels, comments, links and form fields under the marked areas, with an option to strip metadata, attachments and JavaScript.",
+      "Offline text recognition (OCR) with Tesseract, which turns scanned pages into searchable, copyable and editable text.",
+      "Digital signatures with PKCS#12 certificates, compatible with PAdES baseline B-B, plus verification of signatures in opened files.",
+      "Forms: fill every field type, create and configure new fields, or flatten forms on save.",
+      "Page tools and document security: merge, split, reorder, watermarks, page numbers and AES-256 password protection.",
+      "Unicode text with bundled Latin, Greek and Cyrillic fonts, and system fonts for Chinese, Japanese, Korean, Thai and Devanagari.",
+    ],
+    results: [
+      { value: "3", label: "Desktop platforms: Windows, macOS and Linux" },
+      { value: "0", label: "Files uploaded: everything runs locally" },
+      { value: "MIT", label: "Open-source licence" },
+    ],
+    stack: [
+      "Electron",
+      "React",
+      "TypeScript",
+      "pdf.js",
+      "pdf-lib",
+      "Tesseract.js",
+      "Vitest",
+      "Playwright",
+    ],
+    links: [
+      {
+        label: "Download Open PDF Editor",
+        href: "https://open-pdf-editor.modakoda.com/",
+      },
+      {
+        label: "Source code on GitHub",
+        href: "https://github.com/modakoda/open-pdf-editor",
+      },
+    ],
+  },
   {
     slug: "adverse-media-search",
     published: false,

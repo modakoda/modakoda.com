@@ -22,7 +22,7 @@
 
 ## Selected work
 
-- Open PDF Editor (2026): open-source desktop PDF editor, Modakoda's own product. https://open-pdf-editor.modakoda.com
+- Open PDF Editor (2026): open-source desktop PDF editor, Modakoda's own product. Case study: https://modakoda.com/work/open-pdf-editor/ Download: https://open-pdf-editor.modakoda.com/
 - Advanced Google Results Aggregator (2025): search results analysis system.
 - Adverse Media Search (2024): risk intelligence platform for compliance screening of people and companies.
 - Text Synthesizer (2024): voice synthesis and playback platform.
