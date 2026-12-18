@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { SERVICES } from "@/content/services";
 
 // Shared by every page: links point at "/#section" so they also work from sub-pages.
 export const WRAP = "mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10";
@@ -214,6 +215,21 @@ function CopyableValue({ value }: { value: string }) {
 export function Footer() {
   return (
     <footer className="py-8 sm:py-10">
+      {/* Site-wide links so every page passes link weight to the service pages. */}
+      <nav
+        aria-label="Services"
+        className={`${WRAP} mb-6 flex flex-wrap gap-x-6 gap-y-2 border-b border-border pb-6 text-sm`}
+      >
+        {SERVICES.map((s) => (
+          <a
+            key={s.slug}
+            href={`/services/${s.slug}/`}
+            className="inline-flex min-h-8 items-center text-muted-foreground hover:text-foreground"
+          >
+            {s.name}
+          </a>
+        ))}
+      </nav>
       <div
         className={`${WRAP} flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-muted-foreground`}
       >
