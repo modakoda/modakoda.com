@@ -1,4 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
+import heroImg from "@/assets/hero.jpg";
 import { CASE_STUDIES } from "@/content/case-studies";
 import { BTN, Eyebrow, Footer, Nav, WRAP } from "@/components/site";
 
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/work/$slug")({
     // GitHub Pages serves /work/x/ and redirects /work/x to it.
     const url = `${SITE_URL}/work/${s.slug}/`;
     const title = `${s.client}: ${s.title} — Modakoda case study`;
+    const image = `${SITE_URL}${heroImg}`;
     return {
       meta: [
         { title },
@@ -24,6 +26,50 @@ export const Route = createFileRoute("/work/$slug")({
         { property: "og:url", content: url },
         { property: "og:title", content: title },
         { property: "og:description", content: s.summary },
+        { property: "og:type", content: "article" },
+        { property: "og:site_name", content: "Modakoda" },
+        { property: "og:image", content: image },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: s.summary },
+        { name: "twitter:image", content: image },
+        {
+          "script:ld+json": {
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "Article",
+                "@id": `${url}#article`,
+                headline: `${s.client}: ${s.title}`,
+                description: s.summary,
+                image,
+                url,
+                inLanguage: "en",
+                about: s.services,
+                // Defined on the home page.
+                author: { "@id": `${SITE_URL}/#organization` },
+                publisher: { "@id": `${SITE_URL}/#organization` },
+              },
+              {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  {
+                    "@type": "ListItem",
+                    position: 1,
+                    name: "Home",
+                    item: `${SITE_URL}/`,
+                  },
+                  {
+                    "@type": "ListItem",
+                    position: 2,
+                    name: s.client,
+                    item: url,
+                  },
+                ],
+              },
+            ],
+          },
+        },
       ],
       links: [{ rel: "canonical", href: url }],
     };
