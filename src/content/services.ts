@@ -1,4 +1,5 @@
-// Service and industry landing pages. Claims here must stay within what the
+// Service and industry landing pages. No email addresses in this text: Cloudflare rewrites them and breaks hydration (React #418).
+// Claims here must stay within what the
 // home page already states or what a listed project shows: no invented numbers or clients.
 
 export type Service = {
@@ -79,7 +80,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: "How do we start?",
-        a: "Email info@modakoda.com with a short description of your product, your team and the problem. We usually reply within one business day.",
+        a: "Email us at the address at the bottom of this page with a short description of your product, your team and the problem. We usually reply within one business day.",
       },
     ],
   },

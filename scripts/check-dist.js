@@ -38,6 +38,21 @@ for (const file of readdirSync("dist/client", { recursive: true })) {
   }
 }
 
+// Cloudflare rewrites email addresses in page text, which breaks hydration (React #418).
+// Text may only show one inside <!--email_off--> (see emailOff in src/components/site.tsx).
+for (const file of readdirSync("dist/client", { recursive: true })) {
+  if (!file.endsWith(".html")) continue;
+  const text = readFileSync(`dist/client/${file}`, "utf8")
+    .replace(/<script[\s\S]*?<\/script>/g, "")
+    .replace(/<!--email_off-->[\s\S]*?<!--\/email_off-->/g, "")
+    // Cloudflare leaves attributes (aria-label, mailto: is decoded by its script) alone; only text counts.
+    .replace(/<[^>]*>/g, "");
+  assert.ok(
+    !/[\w.+-]+@[\w-]+\.[\w.]+/.test(text),
+    `${file} shows an email address Cloudflare will rewrite`,
+  );
+}
+
 // Every sitemap URL must be a built, indexable page whose canonical is that exact URL.
 const sitemap = readFileSync("dist/client/sitemap.xml", "utf8");
 for (const [, loc] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
