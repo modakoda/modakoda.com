@@ -20,9 +20,9 @@ export const BTN =
   "inline-flex min-h-12 items-center justify-center rounded-full px-6 text-sm font-medium transition-colors";
 
 const NAV = [
-  { label: "Practice", href: "/#practice" },
+  { label: "Services", href: "/services/" },
   { label: "AI", href: "/#ai" },
-  { label: "Work", href: "/#work" },
+  { label: "Work", href: "/work/" },
   { label: "Company", href: "/#company" },
   { label: "Contact", href: "/#contact" },
 ];
@@ -83,91 +83,99 @@ export function Nav() {
   }, [open]);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-background/80 border-b border-border">
-      <div className={`${WRAP} h-16 flex items-center justify-between`}>
-        <a href="/" className="flex h-16 items-center">
-          <span className="sr-only">Modakoda</span>
-          <span
-            aria-hidden="true"
-            className="font-mono text-lg lg:text-xl font-semibold leading-none tracking-tight"
-          >
-            <span className="text-signal">&lt;</span>
-            modakoda
-            <span className="text-signal">/&gt;</span>
-          </span>
-        </a>
-
-        <nav className="hidden md:flex items-center gap-5 lg:gap-9">
-          {NAV.map((n) => (
-            <a
-              key={n.href}
-              href={n.href}
-              className="font-mono text-[13px] text-muted-foreground hover:text-foreground transition-colors"
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-foreground focus:px-5 focus:py-3 focus:text-sm focus:text-background"
+      >
+        Skip to content
+      </a>
+      <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-background/80 border-b border-border">
+        <div className={`${WRAP} h-16 flex items-center justify-between`}>
+          <a href="/" className="flex h-16 items-center">
+            <span className="sr-only">Modakoda</span>
+            <span
+              aria-hidden="true"
+              className="font-mono text-lg lg:text-xl font-semibold leading-none tracking-tight"
             >
-              {n.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-3">
-          <a
-            href="/#contact"
-            className={`${BTN} max-md:hidden !min-h-10 !px-5 bg-foreground text-background hover:bg-foreground/85`}
-          >
-            Start a project
+              <span className="text-signal">&lt;</span>
+              modakoda
+              <span className="text-signal">/&gt;</span>
+            </span>
           </a>
-          <button
-            ref={buttonRef}
-            onClick={() => setOpen((v) => !v)}
-            className="md:hidden relative -mr-2 size-11 flex items-center justify-center"
-            aria-label="Toggle menu"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-          >
-            <div
-              className="absolute w-6 h-0.5 bg-foreground transition-all duration-300"
-              style={{
-                transform: open ? "rotate(45deg)" : "translateY(-4px)",
-              }}
-            />
-            <div
-              className="absolute w-6 h-0.5 bg-foreground transition-all duration-300"
-              style={{
-                transform: open ? "rotate(-45deg)" : "translateY(4px)",
-              }}
-            />
-          </button>
-        </div>
-      </div>
 
-      {open && (
-        <div
-          id="mobile-menu"
-          ref={menuRef}
-          className="md:hidden absolute top-16 left-0 right-0 bg-background border-b border-border shadow-xl animate-rise"
-        >
-          <nav className="px-5 sm:px-8 pt-2 pb-6 flex flex-col">
+          <nav className="hidden md:flex items-center gap-5 lg:gap-9">
             {NAV.map((n) => (
               <a
                 key={n.href}
                 href={n.href}
-                onClick={() => setOpen(false)}
-                className="font-display text-2xl py-3.5 border-b border-border"
+                className="font-mono text-[13px] text-muted-foreground hover:text-foreground transition-colors"
               >
                 {n.label}
               </a>
             ))}
+          </nav>
+
+          <div className="flex items-center gap-3">
             <a
               href="/#contact"
-              onClick={() => setOpen(false)}
-              className={`${BTN} mt-6 bg-foreground text-background`}
+              className={`${BTN} max-md:hidden !min-h-10 !px-5 bg-foreground text-background hover:bg-foreground/85`}
             >
               Start a project
             </a>
-          </nav>
+            <button
+              ref={buttonRef}
+              onClick={() => setOpen((v) => !v)}
+              className="md:hidden relative -mr-2 size-11 flex items-center justify-center"
+              aria-label="Toggle menu"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+            >
+              <div
+                className="absolute w-6 h-0.5 bg-foreground transition-all duration-300"
+                style={{
+                  transform: open ? "rotate(45deg)" : "translateY(-4px)",
+                }}
+              />
+              <div
+                className="absolute w-6 h-0.5 bg-foreground transition-all duration-300"
+                style={{
+                  transform: open ? "rotate(-45deg)" : "translateY(4px)",
+                }}
+              />
+            </button>
+          </div>
         </div>
-      )}
-    </header>
+
+        {open && (
+          <div
+            id="mobile-menu"
+            ref={menuRef}
+            className="md:hidden absolute top-16 left-0 right-0 bg-background border-b border-border shadow-xl animate-rise"
+          >
+            <nav className="px-5 sm:px-8 pt-2 pb-6 flex flex-col">
+              {NAV.map((n) => (
+                <a
+                  key={n.href}
+                  href={n.href}
+                  onClick={() => setOpen(false)}
+                  className="font-display text-2xl py-3.5 border-b border-border"
+                >
+                  {n.label}
+                </a>
+              ))}
+              <a
+                href="/#contact"
+                onClick={() => setOpen(false)}
+                className={`${BTN} mt-6 bg-foreground text-background`}
+              >
+                Start a project
+              </a>
+            </nav>
+          </div>
+        )}
+      </header>
+    </>
   );
 }
 
@@ -258,7 +266,17 @@ export function Footer() {
             </span>
           </div>
         </div>
-        <CopyableValue value="info@modakoda.com" />
+        <div className="flex items-center gap-5">
+          <a
+            href="https://github.com/modakoda"
+            target="_blank"
+            rel="noopener noreferrer me"
+            className="inline-flex min-h-8 items-center hover:text-foreground"
+          >
+            GitHub
+          </a>
+          <CopyableValue value="info@modakoda.com" />
+        </div>
       </div>
     </footer>
   );

@@ -163,7 +163,7 @@ function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Nav />
-      <main>
+      <main id="main">
         <Hero />
         <TrustedBy />
         <Services />

@@ -70,7 +70,7 @@ function ServicesPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Nav />
-      <main className="pt-28 sm:pt-36">
+      <main id="main" className="pt-28 sm:pt-36">
         <div className={WRAP}>
           <h1 className="max-w-4xl text-display text-[clamp(2.5rem,6vw,5rem)] font-medium text-balance">
             <Eyebrow className="mb-5 leading-normal">Services</Eyebrow>
