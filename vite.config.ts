@@ -21,9 +21,9 @@ export default defineConfig({
       // Case studies are prerendered even as drafts so they can be reviewed at their URL (they stay noindex).
       pages: [
         { path: "/" },
-        ...CASE_STUDIES.map((c) => ({ path: `/work/${c.slug}` })),
-        { path: "/services" },
-        ...SERVICES.map((c) => ({ path: `/services/${c.slug}` })),
+        ...CASE_STUDIES.map((c) => ({ path: `/work/${c.slug}/` })),
+        { path: "/services/" },
+        ...SERVICES.map((c) => ({ path: `/services/${c.slug}/` })),
       ],
       // GitHub Pages serves 404.html for unknown paths; the SPA shell boots the router, which renders notFoundComponent.
       spa: { maskPath: "/?shell", prerender: { outputPath: "/404" } },
