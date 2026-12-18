@@ -12,7 +12,8 @@ export const Route = createFileRoute("/work/$slug")({
   },
   head: ({ loaderData: s }) => {
     if (!s) return {};
-    const url = `${SITE_URL}/work/${s.slug}`;
+    // GitHub Pages serves /work/x/ and redirects /work/x to it.
+    const url = `${SITE_URL}/work/${s.slug}/`;
     const title = `${s.client}: ${s.title} — Modakoda case study`;
     return {
       meta: [

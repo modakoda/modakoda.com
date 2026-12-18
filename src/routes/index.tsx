@@ -471,7 +471,7 @@ function Work() {
             const study = CASE_STUDIES.find(
               (c) => c.published && c.client === w.client,
             );
-            const href = study ? `/work/${study.slug}` : w.href;
+            const href = study ? `/work/${study.slug}/` : w.href;
             const external = !study && w.href;
             const Card = href ? "a" : "div";
             return (
