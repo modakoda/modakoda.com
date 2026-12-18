@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { BTN, Eyebrow, Footer, Nav, WRAP, emailOff } from "@/components/site";
 import { CASE_STUDIES } from "@/content/case-studies";
+import { SERVICES as SERVICE_PAGES } from "@/content/services";
 import heroImg from "@/assets/hero.jpg";
 import work1 from "@/assets/work-1.jpg";
 import work2 from "@/assets/work-2.jpg";
@@ -81,6 +82,21 @@ const HEAD = {
             // Add LinkedIn and Clutch profile URLs here once they exist.
             sameAs: ["https://github.com/modakoda"],
             areaServed: "Worldwide",
+            // Points at the Service nodes defined on each service page.
+            hasOfferCatalog: {
+              "@type": "OfferCatalog",
+              name: "Services",
+              url: `${SITE_URL}/services/`,
+              itemListElement: SERVICE_PAGES.map((s) => ({
+                "@type": "Offer",
+                itemOffered: {
+                  "@type": "Service",
+                  "@id": `${SITE_URL}/services/${s.slug}/#service`,
+                  name: s.name,
+                  url: `${SITE_URL}/services/${s.slug}/`,
+                },
+              })),
+            },
             knowsAbout: [
               "Custom software development",
               "Process automation",
