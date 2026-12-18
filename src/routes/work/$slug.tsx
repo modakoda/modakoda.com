@@ -7,6 +7,7 @@ import {
   Nav,
   OG_IMAGE,
   OG_IMAGE_META,
+  ORG_REF,
   WRAP,
 } from "@/components/site";
 
@@ -53,19 +54,8 @@ export const Route = createFileRoute("/work/$slug")({
                 inLanguage: "en",
                 about: s.services,
                 dateModified: __CASE_STUDIES_MODIFIED__ || undefined,
-                // Named here too: Google does not follow @id references to other pages.
-                author: {
-                  "@type": "Organization",
-                  "@id": `${SITE_URL}/#organization`,
-                  name: "Modakoda",
-                  url: `${SITE_URL}/`,
-                },
-                publisher: {
-                  "@type": "Organization",
-                  "@id": `${SITE_URL}/#organization`,
-                  name: "Modakoda",
-                  url: `${SITE_URL}/`,
-                },
+                author: ORG_REF,
+                publisher: ORG_REF,
               },
               {
                 "@type": "BreadcrumbList",

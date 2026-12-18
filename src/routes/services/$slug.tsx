@@ -8,6 +8,7 @@ import {
   Nav,
   OG_IMAGE,
   OG_IMAGE_META,
+  ORG_REF,
   WRAP,
 } from "@/components/site";
 
@@ -52,13 +53,7 @@ export const Route = createFileRoute("/services/$slug")({
                 description: s.description,
                 url,
                 areaServed: "Worldwide",
-                // Named here too: Google does not follow @id references to other pages.
-                provider: {
-                  "@type": "Organization",
-                  "@id": `${SITE_URL}/#organization`,
-                  name: "Modakoda",
-                  url: `${SITE_URL}/`,
-                },
+                provider: ORG_REF,
               },
               {
                 "@type": "BreadcrumbList",

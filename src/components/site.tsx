@@ -1,6 +1,16 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SERVICES } from "@/content/services";
 
+// The organization as referenced from other pages' structured data. Named in full
+// because Google does not follow @id references across pages; the full node is on the home page.
+export const ORG_REF = {
+  "@type": "Organization",
+  "@id": "https://modakoda.com/#organization",
+  name: "Modakoda",
+  url: "https://modakoda.com/",
+  logo: "https://modakoda.com/favicon.png",
+};
+
 // Social preview for every page; source: scripts/og.html (rendered at 1200x630).
 export const OG_IMAGE = "https://modakoda.com/og.png";
 export const OG_IMAGE_META = [
