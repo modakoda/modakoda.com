@@ -34,7 +34,6 @@ export const Route = createFileRoute("/services/$slug")({
         { title: s.metaTitle },
         { name: "description", content: s.description },
         { name: "robots", content: "index, follow" },
-        { property: "og:site_name", content: "Modakoda" },
         { property: "og:url", content: url },
         { property: "og:title", content: s.metaTitle },
         { property: "og:description", content: s.description },

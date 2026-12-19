@@ -122,6 +122,9 @@ export const Route = createRootRoute({
       { title: "Page not found — Modakoda" },
       { name: "robots", content: "noindex" },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Modakoda" },
+      { property: "og:locale", content: "en_US" },
+      { name: "theme-color", content: "#f5f3ee" },
     ],
     links: [
       {

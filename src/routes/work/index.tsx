@@ -26,10 +26,11 @@ export const Route = createFileRoute("/work/")({
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
       { name: "robots", content: "index, follow" },
-      { property: "og:site_name", content: "Modakoda" },
       { property: "og:url", content: URL },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
       ...OG_IMAGE_META,
       { name: "twitter:card", content: "summary_large_image" },
       {

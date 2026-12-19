@@ -39,7 +39,6 @@ export const Route = createFileRoute("/work/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: s.summary },
         { property: "og:type", content: "article" },
-        { property: "og:site_name", content: "Modakoda" },
         { name: "twitter:card", content: "summary_large_image" },
         ...OG_IMAGE_META,
         { name: "twitter:title", content: title },

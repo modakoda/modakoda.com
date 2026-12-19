@@ -33,9 +33,6 @@ const HEAD = {
     { title: "Software Development Company in Vilnius | Modakoda" },
     { name: "description", content: DESCRIPTION },
     { name: "robots", content: "index, follow" },
-    { name: "theme-color", content: "#f5f3ee" },
-    { property: "og:site_name", content: "Modakoda" },
-    { property: "og:locale", content: "en_US" },
     { property: "og:url", content: `${SITE_URL}/` },
     {
       property: "og:title",
