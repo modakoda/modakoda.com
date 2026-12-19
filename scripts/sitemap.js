@@ -18,7 +18,15 @@ const lastmod = (paths) =>
   ).trim();
 
 const pages = [
-  ["/", ["src/routes/index.tsx"]],
+  [
+    "/",
+    [
+      "src/routes/index.tsx",
+      "src/content/home.ts",
+      "src/content/work.ts",
+      "src/content/case-studies.ts",
+    ],
+  ],
   ["/services/", ["src/routes/services/index.tsx", "src/content/services.ts"]],
   [
     "/work/",
@@ -35,7 +43,11 @@ const pages = [
   // Drafts are noindex, so only published studies belong here.
   ...CASE_STUDIES.filter((c) => c.published).map((c) => [
     `/work/${c.slug}/`,
-    ["src/routes/work/$slug.tsx", "src/content/case-studies.ts"],
+    [
+      "src/routes/work/$slug.tsx",
+      "src/content/case-studies.ts",
+      "src/content/work.ts",
+    ],
   ]),
 ];
 

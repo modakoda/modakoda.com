@@ -4,6 +4,12 @@ import { writeFileSync } from "node:fs";
 import { SERVICES } from "../src/content/services.ts";
 import { CASE_STUDIES } from "../src/content/case-studies.ts";
 import { WORK } from "../src/content/work.ts";
+import {
+  AI_CAPABILITIES,
+  FAQ,
+  HOME_SERVICES,
+  PRINCIPLES,
+} from "../src/content/home.ts";
 
 const SITE = "https://modakoda.com";
 const studies = CASE_STUDIES.filter((c) => c.published);
@@ -45,6 +51,13 @@ const index = [
 const list = (items) => items.map((i) => `- ${i}`).join("\n");
 const full = [
   intro,
+  [
+    `## Home page\n\nURL: ${SITE}/`,
+    `### Services\n\n${list(HOME_SERVICES.map((h) => `${h.title}: ${h.body}`))}`,
+    `### AI\n\n${list(AI_CAPABILITIES.map((a) => `${a.title}: ${a.body}`))}`,
+    `### How we work\n\n${list(PRINCIPLES.map(([h, b]) => `${h}: ${b}`))}`,
+    `### Common questions\n\n${FAQ.map((f) => `**${f.q}**\n${f.a}`).join("\n\n")}`,
+  ].join("\n\n"),
   ...SERVICES.map((s) =>
     [
       `## ${s.title}\n\nURL: ${SITE}/services/${s.slug}/`,
