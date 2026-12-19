@@ -155,6 +155,10 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
+  const router = useRouter();
+  // 404.html is the SPA shell, which renders no route; give it the not-found page so
+  // the client (which matches no route for an unknown URL) hydrates the same markup.
+  if (router.isShell()) return <NotFoundComponent />;
   // Required: nested routes render here. Removing <Outlet /> breaks all child routes.
   return <Outlet />;
 }
