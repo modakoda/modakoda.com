@@ -399,7 +399,7 @@ function Services() {
     <section id="practice" className={SECTION}>
       <div className={WRAP}>
         <SectionHead
-          eyebrow="Practice"
+          eyebrow="Services"
           title="Three quiet disciplines, practiced with attention."
         />
 
@@ -407,7 +407,7 @@ function Services() {
           {SERVICES.map((s) => (
             <article
               key={s.no}
-              className="rounded-2xl border border-border bg-card p-7 lg:p-10 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-foreground/5"
+              className="flex flex-col rounded-2xl border border-border bg-card p-7 lg:p-10 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-foreground/5"
             >
               <span className="font-display text-sm text-muted-foreground">
                 {s.no}
@@ -418,7 +418,7 @@ function Services() {
               <p className="text-muted-foreground leading-relaxed">{s.body}</p>
               <a
                 href={s.href}
-                className="mt-6 inline-flex min-h-11 items-center font-mono text-[13px] underline decoration-signal underline-offset-4"
+                className="mt-auto self-start pt-6 inline-flex min-h-11 items-center font-mono text-[13px] underline decoration-signal underline-offset-4"
               >
                 More on {s.title.toLowerCase()}
                 <span aria-hidden="true">&nbsp;→</span>
@@ -601,14 +601,14 @@ function Faq() {
     <section id="faq" className={SECTION}>
       <div className={WRAP}>
         <SectionHead eyebrow="Questions" title="Common questions." />
-        <dl className="max-w-4xl divide-y divide-border border-y border-border">
+        <dl className="divide-y divide-border border-y border-border">
           {FAQ.map((f) => (
             <div
               key={f.q}
               className="grid grid-cols-1 gap-2 py-7 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-12"
             >
               <dt className="font-display text-xl md:text-2xl">{f.q}</dt>
-              <dd className="leading-relaxed text-muted-foreground">
+              <dd className="max-w-2xl leading-relaxed text-muted-foreground">
                 {f.a}
                 {f.link && (
                   <>
