@@ -10,6 +10,7 @@ import {
   OG_IMAGE_META,
   ORG_REF,
   WRAP,
+  CtaRow,
 } from "@/components/site";
 
 const SITE_URL = "https://modakoda.com";
@@ -197,6 +198,8 @@ function ServicePage() {
               ))}
             </dl>
           </section>
+
+          <CtaRow title="Have something worth building?" />
 
           <section className="border-t border-border py-12">
             <h2 className="eyebrow mb-5">Other services</h2>

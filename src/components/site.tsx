@@ -291,3 +291,24 @@ export function Footer() {
     </footer>
   );
 }
+
+// Closing call to action at the end of inner pages.
+export function CtaRow({
+  title,
+  label = "Start a project",
+}: {
+  title: string;
+  label?: string;
+}) {
+  return (
+    <div className="flex flex-col items-start gap-4 border-t border-border py-12 sm:flex-row sm:items-center sm:justify-between">
+      <p className="font-display text-2xl">{title}</p>
+      <a
+        href="/#contact"
+        className={`${BTN} bg-foreground text-background hover:bg-foreground/85`}
+      >
+        {label}
+      </a>
+    </div>
+  );
+}

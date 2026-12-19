@@ -7,6 +7,7 @@ import {
   Nav,
   OG_IMAGE_META,
   WRAP,
+  CtaRow,
 } from "@/components/site";
 
 const SITE_URL = "https://modakoda.com";
@@ -103,15 +104,10 @@ function ServicesPage() {
             ))}
           </ul>
 
-          <div className="flex flex-col items-start gap-4 border-t border-border py-12 sm:flex-row sm:items-center sm:justify-between">
-            <p className="font-display text-2xl">Not sure which fits?</p>
-            <a
-              href="/#contact"
-              className={`${BTN} bg-foreground text-background hover:bg-foreground/85`}
-            >
-              Tell us about your project
-            </a>
-          </div>
+          <CtaRow
+            title="Not sure which fits?"
+            label="Tell us about your project"
+          />
         </div>
       </main>
       <Footer />

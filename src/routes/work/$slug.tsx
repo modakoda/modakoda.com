@@ -9,6 +9,7 @@ import {
   OG_IMAGE_META,
   ORG_REF,
   WRAP,
+  CtaRow,
 } from "@/components/site";
 
 const SITE_URL = "https://modakoda.com";
@@ -214,17 +215,7 @@ function CaseStudyPage() {
             </ul>
           </section>
 
-          <div className="flex flex-col items-start gap-4 border-t border-border py-12 sm:flex-row sm:items-center sm:justify-between">
-            <p className="font-display text-2xl">
-              Have a similar problem to solve?
-            </p>
-            <a
-              href="/#contact"
-              className={`${BTN} bg-foreground text-background hover:bg-foreground/85`}
-            >
-              Start a project
-            </a>
-          </div>
+          <CtaRow title="Have a similar problem to solve?" />
         </article>
       </main>
       <Footer />

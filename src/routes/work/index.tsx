@@ -8,6 +8,7 @@ import {
   Nav,
   OG_IMAGE_META,
   WRAP,
+  CtaRow,
 } from "@/components/site";
 
 const SITE_URL = "https://modakoda.com";
@@ -109,17 +110,7 @@ function WorkPage() {
             })}
           </ul>
 
-          <div className="flex flex-col items-start gap-4 py-12 sm:flex-row sm:items-center sm:justify-between">
-            <p className="font-display text-2xl">
-              Have something worth building?
-            </p>
-            <a
-              href="/#contact"
-              className={`${BTN} bg-foreground text-background hover:bg-foreground/85`}
-            >
-              Start a project
-            </a>
-          </div>
+          <CtaRow title="Have something worth building?" />
         </div>
       </main>
       <Footer />
