@@ -8,6 +8,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { type ReactNode } from "react";
+import { BTN, Eyebrow, Footer, Nav, WRAP } from "@/components/site";
 
 import "@fontsource/outfit/300.css";
 import "@fontsource/outfit/400.css";
@@ -21,44 +22,56 @@ import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">
-          Page not found
-        </h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
+    <div className="min-h-screen bg-background text-foreground">
+      <Nav />
+      <main id="main" className="pt-28 pb-20 sm:pt-36 sm:pb-28">
+        <div className={WRAP}>
+          <h1 className="max-w-3xl text-display text-[clamp(2.5rem,6vw,5rem)] font-medium text-balance">
+            <Eyebrow className="mb-5 leading-normal">Error 404</Eyebrow>
+            This page doesn&rsquo;t exist.
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            It may have moved, or the link may be mistyped. These are the pages
+            most people are looking for.
+          </p>
+          {/* Old or mistyped links still lead somewhere useful. */}
+          <nav aria-label="Popular pages" className="mt-10 max-w-3xl">
+            <ul className="divide-y divide-border border-y border-border">
+              {[
+                ["Services", "/services/"],
+                ["AI and LLM integration", "/services/ai-integration/"],
+                ["Insurance software", "/services/insurance-software/"],
+                ["Our work", "/work/"],
+              ].map(([label, href]) => (
+                <li key={href}>
+                  <a
+                    href={href}
+                    className="flex min-h-14 items-center justify-between font-display text-xl hover:text-signal"
+                  >
+                    {label}
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <a
+              href="/"
+              className={`${BTN} bg-foreground text-background hover:bg-foreground/85`}
+            >
+              Go to the home page
+            </a>
+            <a
+              href="/#contact"
+              className={`${BTN} border border-border hover:border-foreground`}
+            >
+              Contact us
+            </a>
+          </div>
         </div>
-        {/* Old or mistyped links still lead somewhere useful. */}
-        <nav aria-label="Popular pages" className="mt-8">
-          <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
-            {[
-              ["Services", "/services/"],
-              ["AI integration", "/services/ai-integration/"],
-              ["Insurance software", "/services/insurance-software/"],
-              ["Contact", "/#contact"],
-            ].map(([label, href]) => (
-              <li key={href}>
-                <a
-                  href={href}
-                  className="inline-flex min-h-8 items-center text-muted-foreground underline underline-offset-4 hover:text-foreground"
-                >
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
+      </main>
+      <Footer />
     </div>
   );
 }
