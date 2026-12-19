@@ -128,7 +128,7 @@ export function Nav() {
                 key={n.href}
                 href={n.href}
                 aria-current={current(n.href)}
-                className="font-mono text-[13px] text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:underline aria-[current=page]:decoration-signal aria-[current=page]:underline-offset-8 transition-colors"
+                className="py-2 font-mono text-[13px] text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:underline aria-[current=page]:decoration-signal aria-[current=page]:underline-offset-8 transition-colors"
               >
                 {n.label}
               </a>
