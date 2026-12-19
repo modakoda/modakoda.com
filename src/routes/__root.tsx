@@ -13,11 +13,8 @@ import { BTN, Eyebrow, Footer, Nav, WRAP } from "@/components/site";
 import "@fontsource/outfit/300.css";
 import "@fontsource/outfit/400.css";
 import "@fontsource/outfit/500.css";
-import "@fontsource/outfit/600.css";
-import "@fontsource/outfit/700.css";
 import "@fontsource/figtree/400.css";
 import "@fontsource/figtree/500.css";
-import "@fontsource/figtree/600.css";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
@@ -83,7 +80,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
+        <h1 className="text-xl font-medium tracking-tight text-foreground">
           This page didn't load
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
