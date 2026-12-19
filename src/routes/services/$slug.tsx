@@ -121,7 +121,9 @@ function ServicePage() {
               {s.offer.map((o) => (
                 <div
                   key={o.title}
-                  className="rounded-2xl border border-border bg-card p-7 lg:p-10"
+                  // Linkable, e.g. /services/software-development/#ongoing-product-support
+                  id={o.title.toLowerCase().replaceAll(" ", "-")}
+                  className="rounded-2xl border border-border bg-card p-7 lg:p-10 target:border-signal"
                 >
                   <h3 className="font-display text-2xl">{o.title}</h3>
                   <p className="mt-3 leading-relaxed text-muted-foreground">

@@ -16,7 +16,7 @@ export const HOME_SERVICES = [
   {
     no: "03",
     title: "Product Support",
-    href: "/services/software-development/",
+    href: "/services/software-development/#ongoing-product-support",
     body: "Inherit a legacy codebase, stabilise a critical platform, or extend a system you cannot afford to rebuild. We provide ongoing engineering partnership with clear SLAs and response times.",
   },
 ];
