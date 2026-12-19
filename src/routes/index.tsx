@@ -642,6 +642,30 @@ function Faq() {
   );
 }
 
+// For visitors whose browser has no mail app set up, so the mailto link does nothing.
+function CopyEmail() {
+  const [copied, setCopied] = useState(false);
+  return (
+    <button
+      type="button"
+      onClick={() =>
+        navigator.clipboard.writeText("info@modakoda.com").then(
+          () => {
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+          },
+          () => {},
+        )
+      }
+      className="mt-3 inline-flex min-h-11 items-center px-3 font-mono text-[13px] text-background/70 underline decoration-background/30 underline-offset-4 hover:text-background"
+    >
+      <span aria-live="polite">
+        {copied ? "Copied to clipboard" : "Copy email address"}
+      </span>
+    </button>
+  );
+}
+
 function Contact() {
   return (
     <section id="contact" className="pt-12 sm:pt-16">
@@ -671,6 +695,7 @@ function Contact() {
               <span dangerouslySetInnerHTML={emailOff("info@modakoda.com")} />
               <span aria-hidden="true">&nbsp;→</span>
             </a>
+            <CopyEmail />
             <dl className="mt-12 sm:mt-16 grid w-full max-w-xl grid-cols-2 gap-6 border-t border-background/15 pt-8">
               {[
                 ["Company", "Vilnius, Lithuania"],
