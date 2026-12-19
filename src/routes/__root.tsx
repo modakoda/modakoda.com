@@ -146,6 +146,15 @@ export const Route = createRootRoute({
         href: appCss,
       },
     ],
+    scripts: [
+      // Chrome/Edge prerender an internal page on hover or touch, so the click opens instantly.
+      {
+        type: "speculationrules",
+        children: JSON.stringify({
+          prerender: [{ where: { href_matches: "/*" }, eagerness: "moderate" }],
+        }),
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
