@@ -1,5 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { CASE_STUDIES } from "@/content/case-studies";
+import { WORK } from "@/content/work";
 import {
   BTN,
   Eyebrow,
@@ -25,7 +26,9 @@ export const Route = createFileRoute("/work/$slug")({
     // GitHub Pages serves /work/x/ and redirects /work/x to it.
     const url = `${SITE_URL}/work/${s.slug}/`;
     const title = `${s.client}: ${s.title} — Modakoda case study`;
-    const image = OG_IMAGE;
+    const work = WORK.find((w) => w.client === s.client);
+    // Google picks from several images; the project picture first, the branded card as fallback.
+    const image = work ? [`${SITE_URL}${work.img}`, OG_IMAGE] : OG_IMAGE;
     return {
       meta: [
         { title },
@@ -102,6 +105,7 @@ function Text({ children }: { children: string }) {
 
 function CaseStudyPage() {
   const s = Route.useLoaderData();
+  const work = WORK.find((w) => w.client === s.client);
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Nav />
@@ -121,6 +125,18 @@ function CaseStudyPage() {
             <Text>{s.summary}</Text>
           </p>
 
+          {work && (
+            <div className="mt-12 aspect-[16/10] max-w-4xl overflow-hidden rounded-2xl border border-border bg-secondary">
+              <img
+                src={work.img}
+                alt={work.title}
+                width={1024}
+                height={640}
+                className="h-full w-full object-cover object-top"
+              />
+            </div>
+          )}
+
           <dl className="mt-12 grid grid-cols-2 gap-6 border-y border-border py-8 lg:grid-cols-4">
             {[
               ["Industry", s.industry],
@@ -128,7 +144,10 @@ function CaseStudyPage() {
               ["Year", s.year],
               ["Services", s.services.join(", ")],
             ].map(([l, v]) => (
-              <div key={l}>
+              <div
+                key={l}
+                className={l === "Services" ? "col-span-2 lg:col-span-1" : ""}
+              >
                 <dt className="eyebrow mb-2">{l}</dt>
                 <dd className="font-display text-lg">{v}</dd>
               </div>
