@@ -283,10 +283,14 @@ function Marquee() {
     "LLM integration",
     "Intelligent workflows",
   ];
+  // WCAG 2.2.2: moving content that lasts more than five seconds needs a pause control.
+  const [paused, setPaused] = useState(false);
   return (
-    <section className="border-y border-border py-5 sm:py-6 overflow-hidden">
+    <section className="group/marquee relative border-y border-border py-5 sm:py-6 overflow-hidden">
       {/* Two identical halves with per-item padding so -50% lands exactly on the second copy. */}
-      <div className="flex items-center animate-marquee whitespace-nowrap will-change-transform">
+      <div
+        className={`flex items-center animate-marquee whitespace-nowrap will-change-transform group-hover/marquee:[animation-play-state:paused] ${paused ? "[animation-play-state:paused]" : ""}`}
+      >
         {[...items, ...items].map((s, i) => (
           <span
             key={i}
@@ -300,6 +304,17 @@ function Marquee() {
           </span>
         ))}
       </div>
+      <button
+        type="button"
+        onClick={() => setPaused((p) => !p)}
+        aria-pressed={paused}
+        aria-label="Pause scrolling text"
+        className="absolute right-3 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/90 text-foreground backdrop-blur motion-reduce:hidden"
+      >
+        <span aria-hidden="true" className="font-mono text-xs">
+          {paused ? "▶" : "❚❚"}
+        </span>
+      </button>
     </section>
   );
 }
