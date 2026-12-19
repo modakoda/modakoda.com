@@ -84,4 +84,38 @@ for (const file of readdirSync("dist/client", { recursive: true })) {
   }
 }
 
+// Page structure: one h1, no skipped heading levels, sized and described images,
+// and new-tab links that cannot reach back into this page.
+for (const file of readdirSync("dist/client", { recursive: true })) {
+  if (!file.endsWith(".html")) continue;
+  const html = readFileSync(`dist/client/${file}`, "utf8").replace(
+    /<script[\s\S]*?<\/script>/g,
+    "",
+  );
+  const levels = [...html.matchAll(/<h([1-6])[\s>]/g)].map((m) => +m[1]);
+  assert.equal(
+    levels.filter((l) => l === 1).length,
+    1,
+    `${file}: needs exactly one h1`,
+  );
+  levels.forEach((l, i) =>
+    assert.ok(
+      i === 0 || l <= levels[i - 1] + 1,
+      `${file}: h${levels[i - 1]} is followed by h${l}`,
+    ),
+  );
+  for (const [img] of html.matchAll(/<img\b[^>]*>/g)) {
+    for (const attr of ["alt", "width", "height"])
+      assert.ok(
+        new RegExp(`\\s${attr}="`).test(img),
+        `${file}: image without ${attr}: ${img.slice(0, 80)}`,
+      );
+  }
+  for (const [a] of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g))
+    assert.ok(
+      /rel="[^"]*noopener/.test(a),
+      `${file}: target=_blank without rel=noopener: ${a.slice(0, 80)}`,
+    );
+}
+
 console.log("dist meta tags OK");
