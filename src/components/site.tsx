@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useLocation } from "@tanstack/react-router";
 import { SERVICES } from "@/content/services";
 
 // The organization as referenced from other pages' structured data. Named in full
@@ -56,6 +57,10 @@ export function Eyebrow({
 
 export function Nav() {
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  // Section links ("/#ai") are never "current"; page links match their subpages too.
+  const current = (href: string) =>
+    !href.includes("#") && pathname.startsWith(href) ? "page" : undefined;
   const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -114,12 +119,16 @@ export function Nav() {
             </span>
           </a>
 
-          <nav className="hidden md:flex items-center gap-5 lg:gap-9">
+          <nav
+            aria-label="Main"
+            className="hidden md:flex items-center gap-5 lg:gap-9"
+          >
             {NAV.map((n) => (
               <a
                 key={n.href}
                 href={n.href}
-                className="font-mono text-[13px] text-muted-foreground hover:text-foreground transition-colors"
+                aria-current={current(n.href)}
+                className="font-mono text-[13px] text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:underline aria-[current=page]:decoration-signal aria-[current=page]:underline-offset-8 transition-colors"
               >
                 {n.label}
               </a>
@@ -163,13 +172,17 @@ export function Nav() {
             ref={menuRef}
             className="md:hidden absolute top-16 left-0 right-0 bg-background border-b border-border shadow-xl animate-rise"
           >
-            <nav className="px-5 sm:px-8 pt-2 pb-6 flex flex-col">
+            <nav
+              aria-label="Main"
+              className="px-5 sm:px-8 pt-2 pb-6 flex flex-col"
+            >
               {NAV.map((n) => (
                 <a
                   key={n.href}
                   href={n.href}
+                  aria-current={current(n.href)}
                   onClick={() => setOpen(false)}
-                  className="font-display text-2xl py-3.5 border-b border-border"
+                  className="font-display text-2xl py-3.5 border-b border-border aria-[current=page]:text-signal"
                 >
                   {n.label}
                 </a>
