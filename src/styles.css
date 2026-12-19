@@ -96,6 +96,8 @@
     outline-offset: 3px;
   }
   html {
+    /* Keeps focused elements and anchor targets clear of the fixed 4rem header. */
+    scroll-padding-top: 5rem;
     @media (prefers-reduced-motion: no-preference) {
       scroll-behavior: smooth;
     }
