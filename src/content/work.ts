@@ -6,6 +6,7 @@ import work4 from "@/assets/work-4.webp";
 import work5 from "@/assets/work-5.webp";
 import work6 from "@/assets/work-6.webp";
 import work7 from "@/assets/work-7.webp";
+import work8 from "@/assets/work-8.webp";
 
 export const WORK: {
   img: string;
@@ -16,6 +17,15 @@ export const WORK: {
   year: string;
   href?: string;
 }[] = [
+  {
+    img: work8,
+    client: "Grammar Review",
+    region: "Global",
+    title: "Open-source writing assistant for macOS",
+    discipline: "Own product",
+    year: "2026",
+    href: "https://modakoda.github.io/grammar-review/",
+  },
   {
     img: work7,
     client: "Open PDF Editor",
