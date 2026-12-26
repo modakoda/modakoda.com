@@ -85,6 +85,15 @@ function WorkPage() {
                       >
                         {w.client}
                       </a>
+                    ) : w.href ? (
+                      <a
+                        href={w.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline decoration-signal underline-offset-4"
+                      >
+                        {w.client}
+                      </a>
                     ) : (
                       w.client
                     )}
