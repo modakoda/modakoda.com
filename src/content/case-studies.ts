@@ -72,6 +72,64 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
   },
   {
+    slug: "grammar-review",
+    published: true,
+    client: "Grammar Review",
+    title: "A free, open-source writing assistant for macOS",
+    summary:
+      "Our own product: a menu bar app for macOS that checks spelling, grammar and style in any app, underlines mistakes in place and fixes them with one click, using your own AI key or a model that never leaves your Mac.",
+    industry: "Productivity software",
+    region: "Global",
+    year: "2026",
+    services: [
+      "Product engineering",
+      "Desktop applications",
+      "AI integration",
+      "Open source",
+    ],
+    challenge: [
+      "Writing assistants are usually subscriptions that send what you type to the vendor's servers. For contracts, customer emails and anything confidential, that is a poor fit, and it leaves you with no choice of AI model.",
+      "We wanted an assistant that works in every app on a Mac, checks what it can on the computer itself, and uses AI only on your terms: your own key, or a local model. The hard part is that every app reports its text and where it sits on screen differently, and underlines have to land exactly on the words.",
+    ],
+    built: [
+      "Checking in any app through the macOS Accessibility API: the app follows the text field you are typing in, underlines mistakes in place, and shows a suggestion card with a one-click fix.",
+      "Offline checks: spelling from the macOS spell checker in any language with a dictionary, English grammar from the open-source Harper checker, a team style guide, and consistency checks for mixed spellings and quotes.",
+      "AI suggestions for grammar, clarity and style from Claude, from OpenAI, xAI, Google Gemini, Mistral or DeepSeek with your own key, or from a local model in LM Studio or Ollama. Only the paragraphs that changed are sent.",
+      "Rewriting and drafting: rewrite a selection or a sentence in any of 13 styles or as you describe it, and draft new text from a short request.",
+      "An editor window for longer writing, with every suggestion in a sidebar, writing goals, tone detection, a readability score, and a plagiarism check that lists matching web pages with APA, MLA or Chicago citations.",
+      "Privacy by default: password fields are never read, terminals and password managers are left alone, API keys live in the Keychain, and no text is stored on disk.",
+      "Releases that update themselves through signed Sparkle updates, and a first Windows version in C# that shares the checking logic.",
+    ],
+    results: [
+      { value: "0", label: "Accounts or subscriptions needed" },
+      { value: "6", label: "AI services to choose from, plus local models" },
+      {
+        value: "Offline",
+        label: "Spelling, grammar and style guide checks run on your Mac",
+      },
+    ],
+    stack: [
+      "Swift",
+      "SwiftUI",
+      "AppKit",
+      "macOS Accessibility API",
+      "Harper",
+      "Claude API",
+      "Sparkle",
+      "C# / .NET",
+    ],
+    links: [
+      {
+        label: "Download Grammar Review",
+        href: "https://modakoda.github.io/grammar-review/",
+      },
+      {
+        label: "Source code on GitHub",
+        href: "https://github.com/modakoda/grammar-review",
+      },
+    ],
+  },
+  {
     slug: "adverse-media-search",
     published: false,
     client: "Adverse Media Search",
