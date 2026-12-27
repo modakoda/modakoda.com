@@ -68,6 +68,11 @@ export const SERVICES: Service[] = [
         title: "Open-source desktop PDF editor, our own product",
         href: "https://open-pdf-editor.modakoda.com",
       },
+      {
+        client: "Grammar Review",
+        title: "Open-source grammar checker for Mac, our own product",
+        href: "https://modakoda.github.io/grammar-review/",
+      },
     ],
     faq: [
       {
