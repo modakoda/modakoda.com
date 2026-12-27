@@ -71,7 +71,7 @@ export const SERVICES: Service[] = [
       {
         client: "Grammar Review",
         title: "Open-source grammar checker for Mac, our own product",
-        href: "https://modakoda.github.io/grammar-review/",
+        href: "https://grammar-review.modakoda.com/",
       },
     ],
     faq: [

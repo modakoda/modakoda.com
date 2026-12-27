@@ -24,7 +24,7 @@ export const WORK: {
     title: "Open-source writing assistant for macOS",
     discipline: "Own product",
     year: "2026",
-    href: "https://modakoda.github.io/grammar-review/",
+    href: "https://grammar-review.modakoda.com/",
   },
   {
     img: work7,

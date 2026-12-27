@@ -120,7 +120,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     links: [
       {
         label: "Download Grammar Review",
-        href: "https://modakoda.github.io/grammar-review/",
+        href: "https://grammar-review.modakoda.com/",
       },
       {
         label: "Source code on GitHub",
