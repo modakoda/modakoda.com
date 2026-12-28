@@ -42,7 +42,7 @@ const index = [
   `## All projects\n\n- [Overview](${SITE}/work/)\n` +
     WORK.map(
       (w) =>
-        `- ${w.client} (${w.year}): ${w.title}. ${w.discipline}, ${w.region}.`,
+        `- ${w.href ? `[${w.client}](${w.href})` : w.client} (${w.year}): ${w.title}. ${w.discipline}, ${w.region}.`,
     ).join("\n"),
   company,
   `## Optional\n\n- [Full text of all pages](${SITE}/llms-full.txt)`,

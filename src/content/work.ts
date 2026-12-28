@@ -33,7 +33,7 @@ export const WORK: {
     title: "Open-source desktop PDF editor",
     discipline: "Own product",
     year: "2026",
-    href: "https://open-pdf-editor.modakoda.com",
+    href: "https://open-pdf-editor.modakoda.com/",
   },
   {
     img: work6,

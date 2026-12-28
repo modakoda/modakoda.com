@@ -66,7 +66,7 @@ export const SERVICES: Service[] = [
       {
         client: "Open PDF Editor",
         title: "Open-source desktop PDF editor, our own product",
-        href: "https://open-pdf-editor.modakoda.com",
+        href: "https://open-pdf-editor.modakoda.com/",
       },
       {
         client: "Grammar Review",

@@ -56,6 +56,10 @@ export const Route = createFileRoute("/work/$slug")({
                 url,
                 inLanguage: "en",
                 about: s.services,
+                // Our own products live on their own sites.
+                mentions: work?.href
+                  ? { "@type": "WebSite", name: s.client, url: work.href }
+                  : undefined,
                 dateModified: __CASE_STUDIES_MODIFIED__ || undefined,
                 author: ORG_REF,
                 publisher: ORG_REF,

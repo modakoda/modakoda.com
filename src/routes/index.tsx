@@ -83,6 +83,10 @@ const HEAD = {
             },
             // Add LinkedIn and Clutch profile URLs here once they exist.
             sameAs: ["https://github.com/modakoda"],
+            // Our own products, each on its own site.
+            brand: WORK.filter(
+              (w) => w.discipline === "Own product" && w.href,
+            ).map((w) => ({ "@type": "Brand", name: w.client, url: w.href })),
             areaServed: "Worldwide",
             // Points at the Service nodes defined on each service page.
             hasOfferCatalog: {

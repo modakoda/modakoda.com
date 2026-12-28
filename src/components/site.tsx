@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation } from "@tanstack/react-router";
 import { SERVICES } from "@/content/services";
+import { WORK } from "@/content/work";
 
 // The organization as referenced from other pages' structured data. Named in full
 // because Google does not follow @id references across pages; the full node is on the home page.
@@ -273,6 +274,24 @@ export function Footer() {
             {s.name}
           </a>
         ))}
+      </nav>
+      {/* Our own products have their own sites; a link from every page lets search engines find them. */}
+      <nav
+        aria-label="Products"
+        className={`${WRAP} mb-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-border pb-6 text-sm`}
+      >
+        <span className="text-muted-foreground/70">Our products</span>
+        {WORK.filter((w) => w.discipline === "Own product" && w.href).map(
+          (w) => (
+            <a
+              key={w.client}
+              href={w.href}
+              className="inline-flex min-h-8 items-center text-muted-foreground hover:text-foreground"
+            >
+              {w.client}
+            </a>
+          ),
+        )}
       </nav>
       <div
         className={`${WRAP} flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-muted-foreground`}
