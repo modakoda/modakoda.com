@@ -25,7 +25,8 @@ export const Route = createFileRoute("/work/$slug")({
     if (!s) return {};
     // GitHub Pages serves /work/x/ and redirects /work/x to it.
     const url = `${SITE_URL}/work/${s.slug}/`;
-    const title = `${s.client}: ${s.title} — Modakoda case study`;
+    // No site name: with it the title ran to 85 characters and search results cut it off.
+    const title = `${s.client}: ${s.title}`;
     const work = WORK.find((w) => w.client === s.client);
     // Google picks from several images; the project picture first, the branded card as fallback.
     const image = work ? [`${SITE_URL}${work.img}`, OG_IMAGE] : OG_IMAGE;
