@@ -99,6 +99,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "An editor window for longer writing, with every suggestion in a sidebar, writing goals, tone detection, a readability score, and a plagiarism check that lists matching web pages with APA, MLA or Chicago citations.",
       "Privacy by default: password fields are never read, terminals and password managers are left alone, API keys live in the Keychain, and no text is stored on disk.",
       "Releases that update themselves through signed Sparkle updates.",
+      "Open source under the MIT licence: anyone can read the code, change it and share their own version.",
     ],
     results: [
       { value: "0", label: "Accounts or subscriptions needed" },
@@ -123,7 +124,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         href: "https://grammar-review.modakoda.com/",
       },
       {
-        label: "Source code on GitHub",
+        label: "Source code on GitHub (MIT licence)",
         href: "https://github.com/modakoda/grammar-review",
       },
     ],
