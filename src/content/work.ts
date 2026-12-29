@@ -7,6 +7,7 @@ import work5 from "@/assets/work-5.webp";
 import work6 from "@/assets/work-6.webp";
 import work7 from "@/assets/work-7.webp";
 import work8 from "@/assets/work-8.webp";
+import work9 from "@/assets/work-9.webp";
 
 export const WORK: {
   img: string;
@@ -17,6 +18,15 @@ export const WORK: {
   year: string;
   href?: string;
 }[] = [
+  {
+    img: work9,
+    client: "Precision STL Editor",
+    region: "Global",
+    title: "Free STL editor with exact dimensions, in the browser",
+    discipline: "Own product",
+    year: "2026",
+    href: "https://modakoda.github.io/stl-editor/",
+  },
   {
     img: work8,
     client: "Grammar Review",
