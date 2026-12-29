@@ -22,6 +22,56 @@ export type CaseStudy = {
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
+    slug: "precision-stl-editor",
+    published: true,
+    client: "Precision STL Editor",
+    title: "A free STL editor for exact edits",
+    summary:
+      "Our own product: an STL editor that runs in the browser and edits 3D models by exact dimensions, with real units, expressions in every field and a timeline of steps you can change later. Files stay on your device.",
+    industry: "3D printing & CAD",
+    region: "Global",
+    year: "2026",
+    services: ["Product engineering", "Web applications", "3D graphics"],
+    challenge: [
+      "STL is the common format for 3D printing, but a file holds only triangles: no units, no dimensions and no history. Moving a hole by 2 mm or making a wall slightly thicker usually means going back to the original CAD model, if you have it.",
+      "We wanted to edit the STL itself the way a CAD program edits a part: type the value, see the result, and change it later. It had to run in the browser, with nothing to install and no model uploaded to a server.",
+    ],
+    built: [
+      "Real units: millimetres, centimetres, metres, micrometres, inches and feet. On import you choose what the numbers in the file mean, with a preview of the resulting size and a warning when the unit looks wrong.",
+      "Expressions in every dimension field, such as 1 in + 3 mm or width / 4, with named parameters. Change a parameter and every step that uses it is recalculated.",
+      "Direct editing of faces, edges and corners: push or pull a wall by an exact distance and the neighbouring triangles follow, so the body stays closed.",
+      "Holes with an exact diameter and depth, plane cuts that leave both halves watertight, and join, cut and intersect, built on the open-source Manifold geometry library compiled to WebAssembly.",
+      "An editable timeline: change or remove an earlier step and the later ones are replayed on top of it.",
+      "Measuring and repair: distances, angles and wall thickness with snapping, plus tools that weld vertices, fix winding and fill holes.",
+      "An installable web app that saves the open project in the browser after every step, so a reload or a crash does not lose work.",
+    ],
+    results: [
+      { value: "0", label: "Files uploaded: models stay on your device" },
+      { value: "6", label: "Length units, from micrometres to feet" },
+      { value: "Free", label: "No account and nothing to install" },
+    ],
+    stack: [
+      "TypeScript",
+      "three.js",
+      "Manifold",
+      "WebAssembly",
+      "IndexedDB",
+      "Vite",
+      "Vitest",
+      "Playwright",
+    ],
+    links: [
+      {
+        label: "Open the editor",
+        href: "https://modakoda.github.io/stl-editor/app/",
+      },
+      {
+        label: "Visit the website",
+        href: "https://modakoda.github.io/stl-editor/",
+      },
+    ],
+  },
+  {
     slug: "open-pdf-editor",
     published: true,
     client: "Open PDF Editor",

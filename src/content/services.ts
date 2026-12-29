@@ -73,6 +73,11 @@ export const SERVICES: Service[] = [
         title: "Open-source grammar checker for Mac, our own product",
         href: "https://grammar-review.modakoda.com/",
       },
+      {
+        client: "Precision STL Editor",
+        title: "Browser-based STL editor, our own product",
+        href: "https://modakoda.github.io/stl-editor/",
+      },
     ],
     faq: [
       {
