@@ -108,6 +108,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         value: "Offline",
         label: "Spelling, grammar and style guide checks run on your Mac",
       },
+      { value: "MIT", label: "Open-source licence" },
     ],
     stack: [
       "Swift",

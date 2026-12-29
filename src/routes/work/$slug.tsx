@@ -184,7 +184,9 @@ function CaseStudyPage() {
 
           <section className="rounded-3xl bg-foreground px-6 py-12 text-background sm:p-12 lg:p-16">
             <Eyebrow className="!text-background/60 mb-8">Results</Eyebrow>
-            <dl className="grid grid-cols-1 gap-8 sm:grid-cols-3">
+            <dl
+              className={`grid grid-cols-1 items-start gap-8 ${s.results.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"}`}
+            >
               {s.results.map((r) => (
                 <div key={r.label} className="flex flex-col-reverse gap-2">
                   <dt className="text-background/65">{r.label}</dt>
